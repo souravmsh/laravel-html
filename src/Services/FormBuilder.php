@@ -475,6 +475,11 @@ class FormBuilder
         $html = '';
 
         foreach ($attributes as $key => $value) {
+            // Numeric key represents a valueless attribute, e.g. ['hidden'] => hidden="hidden"
+            if (is_numeric($key)) {
+                $key = $value;
+            }
+
             if (in_array($key, $except, true) || $value === null || $value === false) {
                 continue;
             }

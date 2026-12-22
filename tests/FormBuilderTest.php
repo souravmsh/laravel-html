@@ -124,4 +124,29 @@ class FormBuilderTest extends TestCase
         $button = (string) $this->form->button('Click Me', null);
         $this->assertEquals('<button type="button">Click Me</button>', $button);
     }
+
+    public function testSelectWithNumericKeyAttribute(): void
+    {
+        $html = (string) $this->form->select(
+            'type',
+            ['Payment' => 'Payment', 'Invoice' => 'Invoice'],
+            'Payment',
+            ['id' => 'type', 'hidden']
+        );
+
+        $this->assertEquals(
+            '<select name="type" id="type" hidden="hidden"><option value="Payment" selected="selected">Payment</option><option value="Invoice">Invoice</option></select>',
+            $html
+        );
+    }
+
+    public function testTextWithNumericKeyAttribute(): void
+    {
+        $html = (string) $this->form->text('username', 'john', ['id' => 'username', 'required']);
+
+        $this->assertEquals(
+            '<input type="text" name="username" id="username" value="john" required="required">',
+            $html
+        );
+    }
 }
